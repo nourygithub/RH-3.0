@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RH Raleigh | The Gallery at North Hills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Optima:wght@400;700&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FAF8F4;
+    --charcoal: #1C1C1A;
+    --mid: #5A5751;
+    --gold: #B8975A;
+    --gold-light: #D4B483;
+    --stone: #C8BFB0;
+    --pale: #EDE8DF;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--charcoal);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 3.5rem;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(184,151,90,0.18);
+    transition: padding 0.4s ease;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.8rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    border: 1px solid var(--gold);
+    padding: 0.55rem 1.4rem;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold);
+    color: var(--warm-white);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 5rem 7rem 5rem;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1.2s ease both;
+    animation-delay: 0.3s;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.6rem;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 5.5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--charcoal);
+    margin-bottom: 2.2rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-desc {
+    font-size: 0.88rem;
+    line-height: 1.85;
+    color: var(--mid);
+    max-width: 380px;
+    margin-bottom: 3rem;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--charcoal);
+    color: var(--cream);
+    padding: 0.9rem 2.4rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--gold); }
+
+  .btn-text {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 2px;
+    transition: color 0.3s;
+  }
+
+  .btn-text:hover { color: var(--gold); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-img-wrap {
+    position: absolute;
+    inset: 0;
+    animation: scaleIn 1.6s ease both;
+  }
+
+  .hero-img-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, var(--warm-white) 0%, transparent 40%);
+    z-index: 1;
+  }
+
+  .hero-canvas {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+
+  /* SVG room illustration fills hero-right */
+  .room-svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 4rem;
+    right: 3.5rem;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.2rem;
+    animation: rotate 20s linear infinite;
+    z-index: 3;
+  }
+
+  .badge-inner {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+
+  .badge-text-ring {
+    position: absolute;
+    width: 100%; height: 100%;
+    animation: rotate 15s linear infinite;
+  }
+
+  .badge-center {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--gold);
+    z-index: 1;
+    line-height: 1;
+  }
+
+  .badge-sub {
+    font-size: 0.5rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    z-index: 1;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--charcoal);
+    padding: 1.1rem 0;
+    overflow: hidden;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 4rem;
+    white-space: nowrap;
+    animation: marquee 22s linear infinite;
+  }
+
+  .marquee-item {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    flex-shrink: 0;
+  }
+
+  .marquee-dot {
+    color: var(--gold);
+    margin: 0 1rem;
+  }
+
+  /* ── COLLECTIONS ── */
+  .collections {
+    padding: 8rem 5rem;
+    background: var(--warm-white);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 4rem;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--charcoal);
+  }
+
+  .section-title em { font-style: italic; }
+
+  .view-all {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    border-bottom: 1px solid var(--stone);
+    padding-bottom: 2px;
+    white-space: nowrap;
+    transition: color 0.3s, border-color 0.3s;
+  }
+
+  .view-all:hover { color: var(--gold); border-color: var(--gold); }
+
+  .collections-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1.5rem;
+  }
+
+  .col-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .col-card.large { grid-row: span 2; }
+
+  .col-card-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+  }
+
+  .col-card.large .col-card-img { aspect-ratio: 3/4; height: 100%; }
+
+  .col-card-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: transform 0.7s ease;
+  }
+
+  .col-card:hover .col-card-canvas { transform: scale(1.04); }
+
+  .col-card-info {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 2rem 1.8rem 1.6rem;
+    background: linear-gradient(transparent, rgba(28,28,26,0.72));
+    color: white;
+  }
+
+  .col-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 0.4rem;
+  }
+
+  .col-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 1.2;
+  }
+
+  /* ── FEATURE STRIP ── */
+  .feature-strip {
+    background: var(--pale);
+    padding: 5rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+    border-top: 1px solid var(--stone);
+    border-bottom: 1px solid var(--stone);
+  }
+
+  .feature-item {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .feature-icon {
+    width: 44px;
+    height: 44px;
+    color: var(--gold);
+  }
+
+  .feature-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--charcoal);
+  }
+
+  .feature-desc {
+    font-size: 0.78rem;
+    line-height: 1.7;
+    color: var(--mid);
+  }
+
+  /* ── RESTAURANT ── */
+  .restaurant {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 70vh;
+  }
+
+  .rest-visual {
+    position: relative;
+    overflow: hidden;
+    background: var(--charcoal);
+  }
+
+  .rest-content {
+    padding: 6rem 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--charcoal);
+    color: var(--cream);
+  }
+
+  .rest-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .rest-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    color: var(--cream);
+  }
+
+  .rest-title em { font-style: italic; color: var(--gold-light); }
+
+  .rest-desc {
+    font-size: 0.88rem;
+    line-height: 1.9;
+    color: var(--stone);
+    margin-bottom: 3rem;
+    max-width: 400px;
+  }
+
+  .rest-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 3rem;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .rest-details li {
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    color: var(--stone);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .rest-details li::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 0.9rem 2.4rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+    align-self: flex-start;
+  }
+
+  .btn-ghost:hover {
+    background: var(--gold);
+    color: var(--charcoal);
+  }
+
+  /* ── VISIT ── */
+  .visit {
+    padding: 8rem 5rem;
+    background: var(--warm-white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .visit-map {
+    position: relative;
+    border: 1px solid var(--stone);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+
+  .visit-info { }
+
+  .hours-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.6rem 2.5rem;
+    margin: 2rem 0 3rem;
+  }
+
+  .hours-day {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--mid);
+    text-transform: uppercase;
+  }
+
+  .hours-time {
+    font-size: 0.78rem;
+    color: var(--charcoal);
+  }
+
+  .hours-time.closed { color: var(--stone); font-style: italic; }
+
+  .visit-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--pale);
+  }
+
+  .contact-item {
+    font-size: 0.82rem;
+    color: var(--mid);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .contact-item:hover { color: var(--gold); }
+
+  .contact-icon {
+    width: 16px;
+    height: 16px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    color: var(--stone);
+    padding: 5rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .footer-brand {}
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .footer-tagline {
+    font-size: 0.78rem;
+    line-height: 1.8;
+    color: var(--stone);
+    max-width: 240px;
+    margin-bottom: 2rem;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .social-link {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(184,151,90,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--stone);
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+  }
+
+  .social-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .footer-col-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .footer-links a {
+    font-size: 0.8rem;
+    color: var(--stone);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    background: #141412;
+    color: #6B6762;
+    padding: 1.4rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scaleIn {
+    from { transform: scale(1.06); }
+    to   { transform: scale(1); }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">RH &nbsp;Raleigh</a>
+  <ul class="nav-links">
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#restaurant">Rooftop</a></li>
+    <li><a href="/reserve">Reserve</a></li>
+    <li><a href="/contact">Contact</a></li>
+    <li><a href="#interiors">Interiors</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <a href="tel:9847893260" class="nav-cta">(984) 789-3260</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">The Gallery at North Hills · Raleigh, NC</p>
+    <h1 class="hero-title">Where <em>living</em><br>becomes art</h1>
+    <p class="hero-desc">Upscale home goods featuring chic, timeless furniture, textiles, and lighting — curated for lives well lived. Now open at North Hills.</p>
+    <div class="hero-btns">
+      <a href="#collections" class="btn-primary">Explore Collections</a>
+      <a href="/reserve" class="btn-text">Reserve a Table ↗</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <!-- Luxe interior illustration -->
+      <svg viewBox="0 0 700 900" xmlns="http://www.w3.org/2000/svg" class="room-svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E8E0D0"/>
+            <stop offset="100%" stop-color="#D4C9B5"/>
+          </linearGradient>
+          <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#C8A87A"/>
+            <stop offset="100%" stop-color="#A0845A"/>
+          </linearGradient>
+          <linearGradient id="sofaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F0EAE0"/>
+            <stop offset="100%" stop-color="#D8D0C0"/>
+          </linearGradient>
+          <linearGradient id="ceilingGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#EDE6D8"/>
+            <stop offset="100%" stop-color="#E5DDD0"/>
+          </linearGradient>
+          <filter id="soft">
+            <feGaussianBlur stdDeviation="1.5" result="blur"/>
+            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+          </filter>
+          <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="4" dy="8" stdDeviation="10" flood-color="#1C1C1A" flood-opacity="0.18"/>
+          </filter>
+        </defs>
+        <!-- Ceiling -->
+        <rect x="0" y="0" width="700" height="200" fill="url(#ceilingGrad)"/>
+        <!-- Wall -->
+        <rect x="0" y="200" width="700" height="480" fill="url(#wallGrad)"/>
+        <!-- Floor perspective -->
+        <polygon points="0,680 700,680 700,900 0,900" fill="url(#floorGrad)"/>
+        <!-- Floor planks -->
+        <line x1="0" y1="720" x2="700" y2="720" stroke="#9A7048" stroke-width="0.8" opacity="0.4"/>
+        <line x1="0" y1="760" x2="700" y2="760" stroke="#9A7048" stroke-width="0.8" opacity="0.4"/>
+        <line x1="0" y1="800" x2="700" y2="800" stroke="#9A7048" stroke-width="0.8" opacity="0.4"/>
+        <line x1="0" y1="840" x2="700" y2="840" stroke="#9A7048" stroke-width="0.8" opacity="0.4"/>
+        <line x1="100" y1="680" x2="80" y2="900" stroke="#9A7048" stroke-width="0.6" opacity="0.3"/>
+        <line x1="220" y1="680" x2="200" y2="900" stroke="#9A7048" stroke-width="0.6" opacity="0.3"/>
+        <line x1="350" y1="680" x2="340" y2="900" stroke="#9A7048" stroke-width="0.6" opacity="0.3"/>
+        <line x1="480" y1="680" x2="480" y2="900" stroke="#9A7048" stroke-width="0.6" opacity="0.3"/>
+        <line x1="600" y1="680" x2="618" y2="900" stroke="#9A7048" stroke-width="0.6" opacity="0.3"/>
+        <!-- Wainscoting -->
+        <rect x="0" y="540" width="700" height="4" fill="#C8BFB0" opacity="0.6"/>
+        <rect x="50" y="560" width="600" height="100" fill="none" stroke="#C8BFB0" stroke-width="1" opacity="0.5"/>
+        <rect x="60" y="570" width="580" height="80" fill="none" stroke="#C8BFB0" stroke-width="0.5" opacity="0.4"/>
+        <!-- Large pendant light -->
+        <line x1="350" y1="0" x2="350" y2="90" stroke="#8A7560" stroke-width="2"/>
+        <ellipse cx="350" cy="105" rx="45" ry="18" fill="#D4B060" opacity="0.9"/>
+        <ellipse cx="350" cy="105" rx="40" ry="14" fill="#E8C870"/>
+        <path d="M310 105 Q350 145 390 105" fill="#D4B060" opacity="0.7"/>
+        <!-- Light glow -->
+        <ellipse cx="350" cy="220" rx="120" ry="60" fill="#FFF8E0" opacity="0.22"/>
+        <!-- Tall arched window -->
+        <rect x="480" y="240" width="160" height="380" rx="80" fill="#B8D4E8" opacity="0.55"/>
+        <rect x="490" y="250" width="140" height="360" rx="70" fill="#C8DDED" opacity="0.4"/>
+        <!-- Window mullions -->
+        <line x1="560" y1="250" x2="560" y2="600" stroke="#A09080" stroke-width="1.5" opacity="0.5"/>
+        <line x1="490" y1="430" x2="630" y2="430" stroke="#A09080" stroke-width="1.5" opacity="0.5"/>
+        <!-- Curtain left -->
+        <path d="M475 240 Q455 360 470 500 Q460 580 475 640" fill="none" stroke="#D0C8B8" stroke-width="24" stroke-linecap="round"/>
+        <path d="M475 240 Q460 340 472 480" fill="none" stroke="#E0D8C8" stroke-width="12" stroke-linecap="round"/>
+        <!-- Curtain right -->
+        <path d="M645 240 Q665 360 650 500 Q660 580 645 640" fill="none" stroke="#D0C8B8" stroke-width="24" stroke-linecap="round"/>
+        <!-- Sofa -->
+        <g filter="url(#shadow)">
+          <!-- Sofa body -->
+          <rect x="50" y="570" width="400" height="110" rx="8" fill="url(#sofaGrad)"/>
+          <!-- Sofa back -->
+          <rect x="50" y="510" width="400" height="70" rx="8" fill="#E8E2D8"/>
+          <!-- Sofa cushions -->
+          <rect x="60" y="515" width="120" height="60" rx="5" fill="#F0EAE2" stroke="#D8D0C0" stroke-width="0.5"/>
+          <rect x="190" y="515" width="120" height="60" rx="5" fill="#F0EAE2" stroke="#D8D0C0" stroke-width="0.5"/>
+          <rect x="320" y="515" width="120" height="60" rx="5" fill="#F0EAE2" stroke="#D8D0C0" stroke-width="0.5"/>
+          <!-- Seat cushions -->
+          <rect x="60" y="578" width="120" height="95" rx="5" fill="#EDE6DC" stroke="#D8D0C0" stroke-width="0.5"/>
+          <rect x="190" y="578" width="120" height="95" rx="5" fill="#EDE6DC" stroke="#D8D0C0" stroke-width="0.5"/>
+          <rect x="320" y="578" width="120" height="95" rx="5" fill="#EDE6DC" stroke="#D8D0C0" stroke-width="0.5"/>
+          <!-- Arm left -->
+          <rect x="40" y="510" width="30" height="172" rx="6" fill="#E0D8CC"/>
+          <!-- Arm right -->
+          <rect x="430" y="510" width="30" height="172" rx="6" fill="#E0D8CC"/>
+          <!-- Sofa legs -->
+          <rect x="60" y="678" width="12" height="20" rx="2" fill="#8A7048"/>
+          <rect x="200" y="678" width="12" height="20" rx="2" fill="#8A7048"/>
+          <rect x="340" y="678" width="12" height="20" rx="2" fill="#8A7048"/>
+          <rect x="428" y="678" width="12" height="20" rx="2" fill="#8A7048"/>
+        </g>
+        <!-- Throw pillows -->
+        <ellipse cx="145" cy="545" rx="35" ry="28" fill="#B8975A" opacity="0.85" transform="rotate(-8,145,545)"/>
+        <ellipse cx="310" cy="542" rx="28" ry="22" fill="#8A7A6A" opacity="0.75" transform="rotate(5,310,542)"/>
+        <!-- Coffee table -->
+        <g filter="url(#shadow)">
+          <rect x="100" y="670" width="260" height="14" rx="2" fill="#C8A878"/>
+          <rect x="115" y="684" width="12" height="22" rx="1" fill="#B8986A"/>
+          <rect x="335" y="684" width="12" height="22" rx="1" fill="#B8986A"/>
+          <rect x="100" y="668" width="260" height="6" rx="2" fill="#D4B888"/>
+        </g>
+        <!-- Table decor: books + vase -->
+        <rect x="165" y="650" width="35" height="20" rx="1" fill="#8A9A7A" opacity="0.8"/>
+        <rect x="168" y="648" width="30" height="4" rx="1" fill="#9AAA8A"/>
+        <rect x="205" y="655" width="25" height="15" rx="1" fill="#7A8A9A" opacity="0.8"/>
+        <!-- Vase -->
+        <path d="M260 640 Q255 655 258 668 Q265 672 272 668 Q275 655 270 640 Z" fill="#C8A060" opacity="0.9"/>
+        <ellipse cx="265" cy="640" rx="8" ry="4" fill="#D4B070"/>
+        <!-- Stem in vase -->
+        <line x1="265" y1="636" x2="262" y2="610" stroke="#6A8A5A" stroke-width="1.5"/>
+        <ellipse cx="260" cy="608" rx="8" ry="5" fill="#8AAA6A" opacity="0.8"/>
+        <!-- Side table -->
+        <rect x="450" y="590" width="70" height="8" rx="2" fill="#C8A878"/>
+        <rect x="453" y="598" width="6" height="80" rx="1" fill="#B8986A"/>
+        <rect x="511" y="598" width="6" height="80" rx="1" fill="#B8986A"/>
+        <!-- Lamp on side table -->
+        <rect x="476" y="540" width="6" height="52" fill="#8A7060"/>
+        <polygon points="462,540 498,540 494,510 466,510" fill="#E8E0C8" opacity="0.9"/>
+        <ellipse cx="479" cy="540" rx="18" ry="5" fill="#D0C8B0"/>
+        <!-- Art on wall -->
+        <rect x="90" y="280" width="180" height="210" fill="#1C1C1A" rx="2"/>
+        <rect x="96" y="286" width="168" height="198" fill="#2A2420"/>
+        <!-- Abstract art -->
+        <circle cx="150" cy="360" r="50" fill="none" stroke="#B8975A" stroke-width="1.5" opacity="0.6"/>
+        <line x1="96" y1="380" x2="264" y2="350" stroke="#D4B060" stroke-width="0.8" opacity="0.5"/>
+        <circle cx="210" cy="340" r="30" fill="#8A6040" opacity="0.4"/>
+        <line x1="180" y1="286" x2="150" y2="484" stroke="#C8A050" stroke-width="0.6" opacity="0.4"/>
+        <!-- Art frame trim -->
+        <rect x="90" y="280" width="180" height="210" fill="none" stroke="#8A7048" stroke-width="3" rx="2"/>
+        <rect x="88" y="278" width="184" height="214" fill="none" stroke="#D4B888" stroke-width="1" rx="3"/>
+        <!-- Plant -->
+        <rect x="600" y="620" width="30" height="60" rx="3" fill="#6A5038"/>
+        <ellipse cx="615" cy="620" rx="16" ry="8" fill="#5A4030"/>
+        <!-- Leaves -->
+        <path d="M615 620 Q580 570 570 530 Q590 545 605 595" fill="#4A7040" opacity="0.85"/>
+        <path d="M615 620 Q640 560 660 525 Q645 545 625 592" fill="#5A8050" opacity="0.8"/>
+        <path d="M615 618 Q595 575 588 545 Q605 560 614 590" fill="#3A6030" opacity="0.7"/>
+        <path d="M615 618 Q650 580 665 555 Q648 568 622 590" fill="#4A7040" opacity="0.75"/>
+        <path d="M615 616 Q610 568 600 540 Q618 558 618 588" fill="#568048" opacity="0.7"/>
+      </svg>
+    </div>
+    <!-- Rotating badge -->
+    <div class="hero-badge" style="animation:none; position:absolute; bottom:4rem; right:3.5rem;">
+      <svg viewBox="0 0 110 110" width="110" height="110" style="position:absolute; animation: rotate 18s linear infinite;">
+        <path id="circlePath" d="M55,55 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0" fill="none"/>
+        <text font-size="8.5" font-family="Jost" letter-spacing="3.5" fill="#B8975A" text-transform="uppercase">
+          <textPath href="#circlePath">SINCE 1971 · RH RALEIGH · NORTH HILLS · </textPath>
+        </text>
+      </svg>
+      <span class="badge-center">RH</span>
+      <span class="badge-sub">Gallery</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Furniture</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Textiles</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Lighting</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Outdoor</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Contemporary</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Modern</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Interiors</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">RH Rooftop Restaurant</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Furniture</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Textiles</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Lighting</span><span class="marquke-dot">◆</span>
+    <span class="marquee-item">Outdoor</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Contemporary</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Modern</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Interiors</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">RH Rooftop Restaurant</span><span class="marquee-dot">◆</span>
+  </div>
+</div>
+
+<!-- COLLECTIONS -->
+<section class="collections" id="collections">
+  <div class="section-header reveal">
+    <div>
+      <p class="section-label">Curated Collections</p>
+      <h2 class="section-title">Designed for <em>every room,</em><br>every life.</h2>
+    </div>
+    <a href="#" class="view-all">View All Collections</a>
+  </div>
+  <div class="collections-grid">
+    <div class="col-card large reveal">
+      <div class="col-card-img" style="height:100%;">
+        <svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg" class="col-card-canvas" style="height:100%;" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2C2820"/>
+              <stop offset="100%" stop-color="#1A1612"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="600" fill="url(#lg1)"/>
+          <rect x="40" y="120" width="320" height="360" rx="4" fill="#3A3028"/>
+          <!-- Elegant bed illustration -->
+          <rect x="60" y="260" width="280" height="20" rx="2" fill="#8A7A6A"/>
+          <rect x="60" y="240" width="280" height="160" rx="4" fill="#F0EAE0" opacity="0.9"/>
+          <rect x="70" y="248" width="260" height="8" rx="2" fill="#E0D8CC"/>
+          <!-- Pillows -->
+          <rect x="75" y="255" width="100" height="60" rx="6" fill="#FAF8F4"/>
+          <rect x="225" y="255" width="100" height="60" rx="6" fill="#FAF8F4"/>
+          <!-- Headboard -->
+          <rect x="60" y="180" width="280" height="80" rx="6" fill="#4A3C30"/>
+          <rect x="70" y="188" width="260" height="64" rx="4" fill="#5A4C3C"/>
+          <!-- Bedside tables -->
+          <rect x="0" y="270" width="52" height="130" rx="3" fill="#4A3C30"/>
+          <rect x="348" y="270" width="52" height="130" rx="3" fill="#4A3C30"/>
+          <!-- Lamps -->
+          <rect x="18" y="230" width="4" height="42" fill="#8A7048"/>
+          <polygon points="12,230 30,230 28,210 14,210" fill="#E8E0C8" opacity="0.85"/>
+          <rect x="366" y="230" width="4" height="42" fill="#8A7048"/>
+          <polygon points="360,230 378,230 376,210 362,210" fill="#E8E0C8" opacity="0.85"/>
+          <!-- Rug -->
+          <ellipse cx="200" cy="430" rx="130" ry="50" fill="#8A6A4A" opacity="0.5"/>
+          <ellipse cx="200" cy="430" rx="115" ry="42" fill="none" stroke="#A08060" stroke-width="1.5" opacity="0.5"/>
+          <!-- Floor -->
+          <rect x="0" y="400" width="400" height="200" fill="#3A2A18" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="col-card-info">
+        <p class="col-tag">New Arrival</p>
+        <p class="col-name">Bedroom<br>Collection</p>
+      </div>
+    </div>
+    <div class="col-card reveal" style="transition-delay:0.1s">
+      <div class="col-card-img">
+        <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" class="col-card-canvas" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="240" fill="#2A3028"/>
+          <!-- Dining table scene -->
+          <rect x="30" y="130" width="240" height="12" rx="2" fill="#8A7048"/>
+          <rect x="25" y="128" width="250" height="6" rx="2" fill="#9A8058"/>
+          <!-- Chairs -->
+          <rect x="40" y="95" width="50" height="40" rx="3" fill="#3A3028"/>
+          <rect x="40" y="80" width="50" height="20" rx="3" fill="#4A4038"/>
+          <rect x="210" y="95" width="50" height="40" rx="3" fill="#3A3028"/>
+          <rect x="210" y="80" width="50" height="20" rx="3" fill="#4A4038"/>
+          <!-- Table settings -->
+          <circle cx="100" cy="128" r="18" fill="none" stroke="#D4B888" stroke-width="1"/>
+          <circle cx="200" cy="128" r="18" fill="none" stroke="#D4B888" stroke-width="1"/>
+          <!-- Candles -->
+          <rect x="147" y="100" width="6" height="30" fill="#FAF8F4" opacity="0.9"/>
+          <ellipse cx="150" cy="98" rx="5" ry="3" fill="#F0C040" opacity="0.9"/>
+          <!-- Overhead light -->
+          <line x1="150" y1="0" x2="150" y2="55" stroke="#8A7060" stroke-width="1.5"/>
+          <ellipse cx="150" cy="63" rx="30" ry="10" fill="#C8A040" opacity="0.9"/>
+          <ellipse cx="150" cy="200" rx="70" ry="25" fill="#FFF0A0" opacity="0.15"/>
+          <!-- Floor -->
+          <rect x="0" y="140" width="300" height="100" fill="#2A1A0A" opacity="0.7"/>
+        </svg>
+      </div>
+      <div class="col-card-info">
+        <p class="col-tag">Bestseller</p>
+        <p class="col-name">Dining</p>
+      </div>
+    </div>
+    <div class="col-card reveal" style="transition-delay:0.15s">
+      <div class="col-card-img">
+        <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" class="col-card-canvas" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="240" fill="#1A2820"/>
+          <!-- Outdoor scene -->
+          <rect x="0" y="140" width="300" height="100" fill="#2A3820"/>
+          <!-- Lounge chairs -->
+          <rect x="20" y="100" width="110" height="55" rx="6" fill="#C8B890" opacity="0.9"/>
+          <rect x="20" y="90" width="110" height="18" rx="3" fill="#D4C8A0"/>
+          <rect x="170" y="100" width="110" height="55" rx="6" fill="#C8B890" opacity="0.9"/>
+          <rect x="170" y="90" width="110" height="18" rx="3" fill="#D4C8A0"/>
+          <!-- Side table -->
+          <rect x="130" y="118" width="40" height="6" rx="1" fill="#8A7048"/>
+          <rect x="133" y="124" width="4" height="30" rx="1" fill="#7A6038"/>
+          <rect x="163" y="124" width="4" height="30" rx="1" fill="#7A6038"/>
+          <!-- Drinks -->
+          <rect x="143" y="105" width="8" height="15" rx="2" fill="#A8C8A0" opacity="0.7"/>
+          <rect x="155" y="108" width="7" height="12" rx="2" fill="#D0B060" opacity="0.7"/>
+          <!-- Trees / greenery -->
+          <circle cx="30" cy="60" r="35" fill="#2A5030" opacity="0.8"/>
+          <circle cx="60" cy="45" r="28" fill="#3A6040" opacity="0.7"/>
+          <circle cx="260" cy="55" r="38" fill="#2A5030" opacity="0.8"/>
+          <circle cx="240" cy="40" r="25" fill="#3A6040" opacity="0.7"/>
+          <!-- Sky -->
+          <rect x="0" y="0" width="300" height="90" fill="#1A3048" opacity="0.8"/>
+          <circle cx="240" cy="30" r="20" fill="#F0C040" opacity="0.35"/>
+        </svg>
+      </div>
+      <div class="col-card-info">
+        <p class="col-tag">Summer 2025</p>
+        <p class="col-name">Outdoor</p>
+      </div>
+    </div>
+    <div class="col-card reveal" style="transition-delay:0.2s">
+      <div class="col-card-img">
+        <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" class="col-card-canvas" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="240" fill="#28201A"/>
+          <!-- Living room vignette -->
+          <rect x="0" y="150" width="300" height="90" fill="#1A1208" opacity="0.8"/>
+          <!-- Sofa mini -->
+          <rect x="20" y="110" width="180" height="70" rx="5" fill="#D8D0C0"/>
+          <rect x="20" y="95" width="180" height="25" rx="4" fill="#E0D8C8"/>
+          <rect x="15" y="95" width="18" height="85" rx="4" fill="#C8C0B0"/>
+          <rect x="187" y="95" width="18" height="85" rx="4" fill="#C8C0B0"/>
+          <!-- Coffee table mini -->
+          <rect x="50" y="170" width="130" height="8" rx="1" fill="#9A8058"/>
+          <!-- Lamp -->
+          <rect x="228" y="90" width="4" height="65" fill="#8A7048"/>
+          <polygon points="218,90 242,90 240,68 220,68" fill="#EDE0C0" opacity="0.9"/>
+          <!-- Textiles / rug -->
+          <ellipse cx="115" cy="180" rx="90" ry="30" fill="#7A5A40" opacity="0.45"/>
+          <!-- Wall art -->
+          <rect x="60" y="40" width="80" height="55" fill="#1A1210" rx="1"/>
+          <circle cx="100" cy="67" r="18" fill="none" stroke="#B8975A" stroke-width="1.2"/>
+          <rect x="63" y="43" width="74" height="49" fill="none" stroke="#8A7048" stroke-width="2" rx="1"/>
+        </svg>
+      </div>
+      <div class="col-card-info">
+        <p class="col-tag">Featured</p>
+        <p class="col-name">Living Room</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE STRIP -->
+<div class="feature-strip">
+  <div class="feature-item reveal">
+    <svg class="feature-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="28" width="28" height="8" rx="2" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="12" y="20" width="20" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M16 20V14M22 20V12M28 20V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <p class="feature-title">Interior Design</p>
+    <p class="feature-desc">Complimentary design consultations with our expert team to bring your vision to life.</p>
+  </div>
+  <div class="feature-item reveal" style="transition-delay:0.1s">
+    <svg class="feature-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="22" cy="22" r="14" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M22 14v8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <p class="feature-title">White Glove Delivery</p>
+    <p class="feature-desc">Premium in-home delivery and installation service throughout the Raleigh area.</p>
+  </div>
+  <div class="feature-item reveal" style="transition-delay:0.2s">
+    <svg class="feature-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 8l3.09 6.26L32 15.27l-5 4.87 1.18 6.88L22 23.77l-6.18 3.25L17 20.14 12 15.27l6.91-1.01L22 8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    </svg>
+    <p class="feature-title">Curated Quality</p>
+    <p class="feature-desc">Every piece is selected for exceptional craftsmanship, materials, and timeless aesthetic.</p>
+  </div>
+  <div class="feature-item reveal" style="transition-delay:0.3s">
+    <svg class="feature-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 22h24M22 10v24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="22" cy="22" r="12" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+    <p class="feature-title">Custom Orders</p>
+    <p class="feature-desc">Bespoke sizing, custom finishes, and made-to-order options for every collection.</p>
+  </div>
+</div>
+
+<!-- RESTAURANT -->
+<section class="restaurant" id="restaurant">
+  <div class="rest-visual">
+    <svg viewBox="0 0 500 600" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0A1828"/>
+          <stop offset="60%" stop-color="#1A3050"/>
+          <stop offset="100%" stop-color="#2A4060"/>
+        </linearGradient>
+      </defs>
+      <rect width="500" height="600" fill="url(#skyGrad)"/>
+      <!-- Stars -->
+      <circle cx="80" cy="60" r="1.5" fill="white" opacity="0.8"/>
+      <circle cx="140" cy="30" r="1" fill="white" opacity="0.6"/>
+      <circle cx="220" cy="50" r="1.5" fill="white" opacity="0.7"/>
+      <circle cx="320" cy="25" r="1" fill="white" opacity="0.5"/>
+      <circle cx="390" cy="70" r="2" fill="white" opacity="0.6"/>
+      <circle cx="450" cy="40" r="1" fill="white" opacity="0.7"/>
+      <circle cx="60" cy="100" r="1" fill="white" opacity="0.5"/>
+      <circle cx="480" cy="90" r="1.5" fill="white" opacity="0.6"/>
+      <!-- Moon glow -->
+      <circle cx="400" cy="80" r="30" fill="#F0C040" opacity="0.15"/>
+      <circle cx="400" cy="80" r="18" fill="#F0D060" opacity="0.2"/>
+      <!-- City skyline distance -->
+      <rect x="0" y="320" width="500" height="280" fill="#0E1E30"/>
+      <rect x="0" y="300" width="60" height="300" fill="#0E1E2A"/>
+      <rect x="50" y="280" width="40" height="300" fill="#121E2C"/>
+      <rect x="80" y="310" width="30" height="300" fill="#0A1822"/>
+      <rect x="200" y="260" width="50" height="300" fill="#0E1E2C"/>
+      <rect x="300" y="280" width="60" height="300" fill="#121A28"/>
+      <rect x="380" y="270" width="40" height="300" fill="#0A1820"/>
+      <rect x="430" y="290" width="70" height="300" fill="#0E1A28"/>
+      <!-- Building lights -->
+      <rect x="10" y="325" width="6" height="4" fill="#F0D080" opacity="0.6"/>
+      <rect x="20" y="335" width="6" height="4" fill="#F0D080" opacity="0.5"/>
+      <rect x="55" y="300" width="6" height="4" fill="#F0D080" opacity="0.6"/>
+      <rect x="65" y="310" width="6" height="4" fill="#F0D080" opacity="0.4"/>
+      <rect x="205" y="280" width="6" height="4" fill="#F0D080" opacity="0.5"/>
+      <rect x="215" y="295" width="6" height="4" fill="#F0D080" opacity="0.6"/>
+      <rect x="305" y="300" width="6" height="4" fill="#F0D080" opacity="0.5"/>
+      <rect x="315" y="290" width="6" height="4" fill="#F0D080" opacity="0.4"/>
+      <!-- Rooftop terrace floor -->
+      <rect x="0" y="380" width="500" height="40" fill="#1A2830" opacity="0.9"/>
+      <!-- Terrace railing -->
+      <line x1="0" y1="382" x2="500" y2="382" stroke="#B8975A" stroke-width="2"/>
+      <line x1="0" y1="415" x2="500" y2="415" stroke="#8A7048" stroke-width="1"/>
+      <!-- Railing posts -->
+      <line x1="40" y1="382" x2="40" y2="415" stroke="#8A7048" stroke-width="1"/>
+      <line x1="100" y1="382" x2="100" y2="415" stroke="#8A7048" stroke-width="1"/>
+      <line x1="160" y1="382" x2="160" y2="415" stroke="#8A7048" stroke-width="1"/>
+      <line x1="220" y1="382" x2="220" y2="415" stroke="#8A7048" stroke-width="1"/>
+      <line x1="280" y1="382" x2="280" y2="415" stroke="#8A7048" stroke-width="1"/>
+      <line x1="340" y1="382" x2="340" y2="415" stroke="#8A7048" stroke-width="1"/>
+      <line x1="400" y1="382" x2="400" y2="415" stroke="#8A7048" stroke-width="1"/>
+      <line x1="460" y1="382" x2="460" y2="415" stroke="#8A7048" stroke-width="1"/>
+      <!-- Dining tables -->
+      <ellipse cx="150" cy="460" rx="55" ry="22" fill="#2A2018"/>
+      <rect x="95" y="450" width="110" height="8" rx="1" fill="#3A3028"/>
+      <ellipse cx="350" cy="490" rx="50" ry="20" fill="#2A2018"/>
+      <rect x="300" y="480" width="100" height="8" rx="1" fill="#3A3028"/>
+      <!-- Table settings glowing -->
+      <circle cx="130" cy="449" r="10" fill="none" stroke="#D4B888" stroke-width="0.8" opacity="0.7"/>
+      <circle cx="170" cy="449" r="10" fill="none" stroke="#D4B888" stroke-width="0.8" opacity="0.7"/>
+      <circle cx="330" cy="479" r="10" fill="none" stroke="#D4B888" stroke-width="0.8" opacity="0.7"/>
+      <circle cx="370" cy="479" r="10" fill="none" stroke="#D4B888" stroke-width="0.8" opacity="0.7"/>
+      <!-- Candles -->
+      <rect x="148" y="438" width="4" height="14" fill="#FAF8F4" opacity="0.9"/>
+      <ellipse cx="150" cy="436" rx="4" ry="2.5" fill="#F8B040" opacity="0.95"/>
+      <ellipse cx="150" cy="460" rx="30" ry="10" fill="#F8C060" opacity="0.12"/>
+      <rect x="348" y="468" width="4" height="14" fill="#FAF8F4" opacity="0.9"/>
+      <ellipse cx="350" cy="466" rx="4" ry="2.5" fill="#F8B040" opacity="0.95"/>
+      <!-- String lights -->
+      <path d="M0 350 Q125 360 250 345 Q375 335 500 350" fill="none" stroke="#F0C040" stroke-width="0.8" opacity="0.4"/>
+      <circle cx="50" cy="353" r="3" fill="#F8D060" opacity="0.7"/>
+      <circle cx="120" cy="358" r="3" fill="#F8D060" opacity="0.7"/>
+      <circle cx="190" cy="349" r="3" fill="#F8D060" opacity="0.7"/>
+      <circle cx="260" cy="346" r="3" fill="#F8D060" opacity="0.7"/>
+      <circle cx="330" cy="339" r="3" fill="#F8D060" opacity="0.7"/>
+      <circle cx="400" cy="342" r="3" fill="#F8D060" opacity="0.7"/>
+      <circle cx="470" cy="349" r="3" fill="#F8D060" opacity="0.7"/>
+    </svg>
+  </div>
+  <div class="rest-content">
+    <p class="rest-eyebrow">Dining Experience</p>
+    <h2 class="rest-title">RH Rooftop<br><em>Restaurant</em></h2>
+    <p class="rest-desc">Perched above North Hills, our rooftop restaurant offers seasonal cuisine, curated wines, and panoramic Raleigh views — where every dinner becomes a memory.</p>
+    <ul class="rest-details">
+      <li>Seasonal American cuisine & craft cocktails</li>
+      <li>Panoramic views of Raleigh skyline</li>
+      <li>Private dining & event spaces available</li>
+      <li>Open for lunch, dinner & weekend brunch</li>
+    </ul>
+    <a href="/reserve" class="btn-ghost">Reserve a Table</a>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="visit-map reveal">
+    <svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <rect width="480" height="360" fill="#EDE8DF"/>
+      <!-- Grid roads -->
+      <rect x="0" y="160" width="480" height="16" fill="#D8D0C0"/>
+      <rect x="0" y="200" width="480" height="10" fill="#D0C8B8"/>
+      <rect x="200" y="0" width="16" height="360" fill="#D8D0C0"/>
+      <rect x="280" y="0" width="10" height="360" fill="#D0C8B8"/>
+      <!-- Blocks -->
+      <rect x="10" y="10" width="180" height="140" rx="2" fill="#E0D8CC" opacity="0.7"/>
+      <rect x="10" y="186" width="180" height="160" rx="2" fill="#E0D8CC" opacity="0.7"/>
+      <rect x="226" y="10" width="244" height="140" rx="2" fill="#E0D8CC" opacity="0.7"/>
+      <rect x="300" y="186" width="170" height="160" rx="2" fill="#E0D8CC" opacity="0.7"/>
+      <rect x="226" y="220" width="64" height="126" rx="2" fill="#E0D8CC" opacity="0.7"/>
+      <!-- North Hills label -->
+      <rect x="226" y="186" width="64" height="30" rx="2" fill="#B8975A" opacity="0.2"/>
+      <text x="258" y="204" font-family="Jost" font-size="7" fill="#8A6A3A" text-anchor="middle" letter-spacing="1">NORTH HILLS</text>
+      <!-- Road labels -->
+      <text x="240" y="156" font-family="Jost" font-size="8" fill="#8A8070" text-anchor="middle" letter-spacing="0.5">Lassiter Mill Rd</text>
+      <text x="72" y="172" font-family="Jost" font-size="8" fill="#8A8070" text-anchor="middle" transform="rotate(-90,72,172)" letter-spacing="0.5">Six Forks Rd</text>
+      <!-- RH pin -->
+      <circle cx="258" cy="185" r="14" fill="#1C1C1A"/>
+      <circle cx="258" cy="185" r="10" fill="#B8975A"/>
+      <text x="258" y="189" font-family="Cormorant Garamond,serif" font-size="9" fill="white" text-anchor="middle" font-weight="bold">RH</text>
+      <line x1="258" y1="199" x2="258" y2="210" stroke="#1C1C1A" stroke-width="2"/>
+      <circle cx="258" cy="212" r="2" fill="#1C1C1A"/>
+      <!-- Address -->
+      <rect x="170" y="280" width="140" height="50" rx="3" fill="white" opacity="0.9"/>
+      <text x="240" y="298" font-family="Jost" font-size="7.5" fill="#1C1C1A" text-anchor="middle" letter-spacing="0.5">4120 Lassiter Mill Rd</text>
+      <text x="240" y="312" font-family="Jost" font-size="7.5" fill="#5A5751" text-anchor="middle" letter-spacing="0.5">Raleigh, NC 27609</text>
+      <text x="240" y="324" font-family="Jost" font-size="7" fill="#B8975A" text-anchor="middle" letter-spacing="0.5">Located in North Hills</text>
+    </svg>
+  </div>
+  <div class="visit-info reveal" style="transition-delay:0.15s">
+    <p class="section-label">Plan Your Visit</p>
+    <h2 class="section-title">The Gallery at<br><em>North Hills</em></h2>
+    <div class="hours-grid">
+      <span class="hours-day">Mon – Fri</span><span class="hours-time">10 AM – 7 PM</span>
+      <span class="hours-day">Saturday</span><span class="hours-time">10 AM – 7 PM</span>
+      <span class="hours-day">Sunday</span><span class="hours-time">10 AM – 6 PM</span>
+    </div>
+    <div class="visit-contact">
+      <a href="tel:9847893260" class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 2h3l1.5 3.5L6 7a8 8 0 004 4l1.5-1.5L15 11v3a1 1 0 01-1 1A13 13 0 012 3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
+        (984) 789-3260
+      </a>
+      <a href="https://maps.google.com/?q=4120+Lassiter+Mill+Rd+Raleigh+NC" target="_blank" class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 1.5a4.5 4.5 0 014.5 4.5c0 3-4.5 8.5-4.5 8.5S3.5 9 3.5 6A4.5 4.5 0 018 1.5z" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="8" cy="6" r="1.5" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+        4120 Lassiter Mill Rd, Raleigh NC 27609
+      </a>
+      <a href="#" class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="4" width="12" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M2 5.5l6 4 6-4" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+        rh.com/raleigh-gallery
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="footer-logo">RH &nbsp;Raleigh</span>
+    <p class="footer-tagline">Upscale home goods featuring chic, timeless furniture, textiles, lighting & more at The Gallery at North Hills.</p>
+    <div class="footer-social">
+      <a href="#" class="social-link">IG</a>
+      <a href="#" class="social-link">FB</a>
+      <a href="#" class="social-link">PI</a>
+    </div>
+  </div>
+  <div>
+    <p class="footer-col-title">Collections</p>
+    <ul class="footer-links">
+      <li><a href="#">Furniture</a></li>
+      <li><a href="#">Textiles</a></li>
+      <li><a href="#">Lighting</a></li>
+      <li><a href="#">Outdoor</a></li>
+      <li><a href="#">Baby & Child</a></li>
+      <li><a href="#">Art</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="footer-col-title">Services</p>
+    <ul class="footer-links">
+      <li><a href="#">Interior Design</a></li>
+      <li><a href="#">Custom Orders</a></li>
+      <li><a href="#">Trade Program</a></li>
+      <li><a href="#">Gift Registry</a></li>
+      <li><a href="#">White Glove Delivery</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="footer-col-title">Visit</p>
+    <ul class="footer-links">
+      <li><a href="#">4120 Lassiter Mill Rd</a></li>
+      <li><a href="#">Raleigh, NC 27609</a></li>
+      <li><a href="#">Mon–Sat 10–7</a></li>
+      <li><a href="#">Sun 10–6</a></li>
+      <li><a href="#">(984) 789-3260</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 RH. All rights reserved.</span>
+  <span>Privacy Policy &nbsp;·&nbsp; Terms of Use &nbsp;·&nbsp; Accessibility</span>
+</div>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => obs.observe(r));
+
+  // Nav shrink on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.padding = window.scrollY > 60 ? '0.9rem 3.5rem' : '1.4rem 3.5rem';
+  });
+</script>
+</body>
+</html>

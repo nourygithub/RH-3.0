@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reserve a Table | RH Rooftop Restaurant</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F5F0E8;--warm:#FAF8F4;--charcoal:#1C1C1A;--mid:#5A5751;--gold:#B8975A;--gold-light:#D4B483;--stone:#C8BFB0;--pale:#EDE8DF;--red:#C0392B;--green:#2E7D54;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--charcoal);color:var(--cream);font-family:'Jost',sans-serif;font-weight:300;min-height:100vh;}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 3rem;border-bottom:1px solid rgba(184,151,90,0.2);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;letter-spacing:.35em;text-transform:uppercase;color:var(--cream);text-decoration:none;}
+.nav-back{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);text-decoration:none;transition:color .3s;}
+.nav-back:hover{color:var(--gold);}
+
+.page{max-width:680px;margin:0 auto;padding:4rem 2rem 6rem;}
+
+.page-eyebrow{font-size:.65rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.2rem);font-weight:300;line-height:1.1;margin-bottom:.6rem;}
+.page-title em{font-style:italic;color:var(--gold-light);}
+.page-sub{font-size:.85rem;line-height:1.8;color:var(--stone);margin-bottom:3rem;}
+
+/* ── Steps ── */
+.steps{display:flex;gap:0;margin-bottom:3rem;}
+.step{flex:1;display:flex;flex-direction:column;align-items:center;gap:.4rem;position:relative;}
+.step:not(:last-child)::after{content:'';position:absolute;top:14px;left:50%;width:100%;height:1px;background:rgba(184,151,90,.3);z-index:0;}
+.step-num{width:28px;height:28px;border-radius:50%;border:1px solid rgba(184,151,90,.4);display:flex;align-items:center;justify-content:center;font-size:.7rem;letter-spacing:.05em;color:var(--stone);background:var(--charcoal);position:relative;z-index:1;transition:all .3s;}
+.step.active .step-num{border-color:var(--gold);color:var(--gold);background:rgba(184,151,90,.1);}
+.step.done .step-num{border-color:var(--green);color:var(--green);background:rgba(46,125,84,.1);}
+.step-label{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--stone);}
+.step.active .step-label{color:var(--gold);}
+
+/* ── Form panels ── */
+.panel{display:none;}
+.panel.active{display:block;animation:fadeIn .4s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── Date/time picker ── */
+.date-input{width:100%;padding:1rem 1.2rem;background:rgba(255,255,255,.05);border:1px solid rgba(184,151,90,.25);color:var(--cream);font-family:'Jost',sans-serif;font-size:.9rem;letter-spacing:.05em;outline:none;transition:border .3s;border-radius:0;}
+.date-input:focus{border-color:var(--gold);}
+.date-input::-webkit-calendar-picker-indicator{filter:invert(.7);}
+
+.field-label{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;display:block;}
+
+.time-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.6rem;margin-top:.8rem;}
+.time-btn{padding:.7rem .5rem;border:1px solid rgba(184,151,90,.25);background:rgba(255,255,255,.03);color:var(--stone);font-family:'Jost',sans-serif;font-size:.75rem;letter-spacing:.1em;cursor:pointer;transition:all .25s;text-align:center;}
+.time-btn:hover:not(:disabled){border-color:var(--gold);color:var(--gold);}
+.time-btn.selected{border-color:var(--gold);background:rgba(184,151,90,.15);color:var(--gold);}
+.time-btn:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through;}
+
+.party-row{display:flex;align-items:center;gap:1rem;margin-top:.8rem;}
+.qty-btn{width:40px;height:40px;border:1px solid rgba(184,151,90,.3);background:none;color:var(--cream);font-size:1.2rem;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;}
+.qty-btn:hover{border-color:var(--gold);color:var(--gold);}
+.qty-display{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--gold);min-width:50px;text-align:center;}
+
+/* ── Fields ── */
+.field{margin-bottom:1.4rem;}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:.9rem 1.1rem;background:rgba(255,255,255,.05);border:1px solid rgba(184,151,90,.2);color:var(--cream);font-family:'Jost',sans-serif;font-size:.88rem;font-weight:300;outline:none;transition:border .3s;resize:none;border-radius:0;}
+input::placeholder,textarea::placeholder{color:rgba(200,191,176,.4);}
+input:focus,textarea:focus{border-color:var(--gold);}
+.field-hint{font-size:.72rem;color:var(--stone);margin-top:.4rem;}
+
+/* ── Buttons ── */
+.btn-gold{background:var(--gold);color:var(--charcoal);padding:1rem 2.4rem;font-family:'Jost',sans-serif;font-size:.72rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;border:none;cursor:pointer;transition:all .3s;width:100%;margin-top:.5rem;}
+.btn-gold:hover{background:var(--gold-light);}
+.btn-gold:disabled{opacity:.5;cursor:not-allowed;}
+.btn-outline{background:none;border:1px solid rgba(184,151,90,.4);color:var(--stone);padding:.8rem 1.6rem;font-family:'Jost',sans-serif;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:all .3s;margin-top:.8rem;}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+@media(max-width:520px){.field-row{grid-template-columns:1fr;}}
+
+/* ── Summary card ── */
+.summary-card{border:1px solid rgba(184,151,90,.25);padding:2rem;margin-bottom:2rem;background:rgba(255,255,255,.03);}
+.summary-line{display:flex;justify-content:space-between;align-items:baseline;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.06);}
+.summary-line:last-child{border-bottom:none;}
+.sum-key{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--stone);}
+.sum-val{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;color:var(--cream);}
+
+/* ── Confirmation ── */
+.confirm-icon{width:64px;height:64px;border-radius:50%;border:1px solid var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 2rem;color:var(--green);}
+.confirm-id{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--stone);margin-top:1rem;}
+.confirm-id span{color:var(--gold-light);}
+
+/* ── Alerts ── */
+.alert{padding:.9rem 1.2rem;border-left:3px solid;margin-bottom:1.2rem;font-size:.82rem;line-height:1.6;display:none;}
+.alert.error{border-color:var(--red);background:rgba(192,57,43,.1);color:#E8A090;}
+.alert.success{border-color:var(--green);background:rgba(46,125,84,.1);color:#90C8A8;}
+.alert.show{display:block;}
+
+.loading{display:none;text-align:center;padding:1rem;color:var(--stone);font-size:.8rem;letter-spacing:.1em;}
+.loading.show{display:block;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">RH &nbsp;Raleigh</a>
+  <a href="/" class="nav-back">← Back to Gallery</a>
+</nav>
+
+<div class="page">
+  <p class="page-eyebrow">RH Rooftop Restaurant</p>
+  <h1 class="page-title">Reserve a <em>Table</em></h1>
+  <p class="page-sub">Panoramic rooftop dining above North Hills. Please book at least 2 hours in advance.</p>
+
+  <!-- Steps -->
+  <div class="steps">
+    <div class="step active" id="step1"><div class="step-num">1</div><div class="step-label">Date & Time</div></div>
+    <div class="step" id="step2"><div class="step-num">2</div><div class="step-label">Your Details</div></div>
+    <div class="step" id="step3"><div class="step-num">3</div><div class="step-label">Confirm</div></div>
+  </div>
+
+  <div id="alert" class="alert error"></div>
+
+  <!-- ── Panel 1: Date, Time, Party ── -->
+  <div class="panel active" id="panel1">
+    <div class="field">
+      <label class="field-label">Select a Date</label>
+      <input type="date" class="date-input" id="dateInput">
+    </div>
+
+    <div class="field" id="timeSection" style="display:none;">
+      <label class="field-label">Choose a Time</label>
+      <div id="timeGrid" class="time-grid"></div>
+    </div>
+
+    <div class="field" id="partySection" style="display:none;">
+      <label class="field-label">Party Size</label>
+      <div class="party-row">
+        <button class="qty-btn" id="qtyMinus">−</button>
+        <div class="qty-display" id="qtyDisplay">2</div>
+        <button class="qty-btn" id="qtyPlus">+</button>
+        <span style="font-size:.8rem;color:var(--stone);margin-left:.5rem;">guests</span>
+      </div>
+    </div>
+
+    <div id="loadingSlots" class="loading">Loading available times…</div>
+
+    <button class="btn-gold" id="btn1" disabled>Continue →</button>
+  </div>
+
+  <!-- ── Panel 2: Guest Info ── -->
+  <div class="panel" id="panel2">
+    <div class="field-row">
+      <div class="field">
+        <label class="field-label">First & Last Name *</label>
+        <input type="text" id="guestName" placeholder="Jane Smith" autocomplete="name">
+      </div>
+      <div class="field">
+        <label class="field-label">Phone Number *</label>
+        <input type="tel" id="guestPhone" placeholder="(919) 555-0100" autocomplete="tel">
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Email Address *</label>
+      <input type="email" id="guestEmail" placeholder="you@example.com" autocomplete="email">
+      <p class="field-hint">Your confirmation will be sent here.</p>
+    </div>
+    <div class="field">
+      <label class="field-label">Special Requests</label>
+      <textarea id="guestRequests" rows="3" placeholder="Allergies, celebrations, accessibility needs…"></textarea>
+    </div>
+    <button class="btn-gold" id="btn2">Review Reservation →</button>
+    <br>
+    <button class="btn-outline" onclick="goTo(1)">← Back</button>
+  </div>
+
+  <!-- ── Panel 3: Review + Submit ── -->
+  <div class="panel" id="panel3">
+    <div class="summary-card">
+      <div class="summary-line"><span class="sum-key">Restaurant</span><span class="sum-val">RH Rooftop</span></div>
+      <div class="summary-line"><span class="sum-key">Date</span><span class="sum-val" id="sumDate">—</span></div>
+      <div class="summary-line"><span class="sum-key">Time</span><span class="sum-val" id="sumTime">—</span></div>
+      <div class="summary-line"><span class="sum-key">Party Size</span><span class="sum-val" id="sumParty">—</span></div>
+      <div class="summary-line"><span class="sum-key">Name</span><span class="sum-val" id="sumName">—</span></div>
+      <div class="summary-line"><span class="sum-key">Contact</span><span class="sum-val" id="sumContact">—</span></div>
+      <div class="summary-line" id="sumRequestsRow" style="display:none"><span class="sum-key">Requests</span><span class="sum-val" id="sumRequests" style="font-size:.88rem;max-width:60%;text-align:right;">—</span></div>
+    </div>
+    <button class="btn-gold" id="btnSubmit">Confirm Reservation</button>
+    <br>
+    <button class="btn-outline" onclick="goTo(2)">← Edit Details</button>
+  </div>
+
+  <!-- ── Panel 4: Confirmed ── -->
+  <div class="panel" id="panel4" style="text-align:center;">
+    <div class="confirm-icon">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h2 class="page-title" style="font-size:2rem;">You're <em>confirmed</em></h2>
+    <p style="color:var(--stone);font-size:.88rem;line-height:1.8;margin-top:1rem;margin-bottom:1.5rem;">
+      Your table is reserved at RH Rooftop Restaurant.<br>We look forward to welcoming you.
+    </p>
+    <div class="summary-card" style="text-align:left;">
+      <div class="summary-line"><span class="sum-key">Date</span><span class="sum-val" id="cfmDate">—</span></div>
+      <div class="summary-line"><span class="sum-key">Time</span><span class="sum-val" id="cfmTime">—</span></div>
+      <div class="summary-line"><span class="sum-key">Guests</span><span class="sum-val" id="cfmParty">—</span></div>
+    </div>
+    <p class="confirm-id">Confirmation ID: <span id="cfmId">—</span></p>
+    <a href="/" style="display:inline-block;margin-top:2rem;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px;">Return to Gallery</a>
+  </div>
+</div>
+
+<script>
+let state = { date: '', time: '', partySize: 2, maxParty: 12 };
+
+// ── Set min date ──
+const dateInput = document.getElementById('dateInput');
+const today = new Date();
+const maxD = new Date(); maxD.setDate(maxD.getDate() + 60);
+dateInput.min = today.toISOString().split('T')[0];
+dateInput.max = maxD.toISOString().split('T')[0];
+dateInput.value = today.toISOString().split('T')[0];
+
+// ── Fetch availability when date changes ──
+dateInput.addEventListener('change', async () => {
+  state.date = dateInput.value;
+  state.time = '';
+  document.getElementById('btn1').disabled = true;
+  document.getElementById('timeSection').style.display = 'none';
+  document.getElementById('partySection').style.display = 'none';
+  document.getElementById('loadingSlots').classList.add('show');
+
+  try {
+    const res = await fetch(`/api/reservations/availability?date=${state.date}`);
+    const data = await res.json();
+    renderSlots(data.slots);
+  } catch(e) {
+    showAlert('Could not load availability. Please try again.', 'error');
+  } finally {
+    document.getElementById('loadingSlots').classList.remove('show');
+  }
+});
+
+// Auto-load today
+dateInput.dispatchEvent(new Event('change'));
+
+function renderSlots(slots) {
+  const grid = document.getElementById('timeGrid');
+  grid.innerHTML = '';
+  const lunch = slots.filter(s => s.time.includes('11') || s.time.includes('12') || s.time.includes('1:'));
+  const dinner = slots.filter(s => !lunch.includes(s));
+
+  if (lunch.length) {
+    const lbl = document.createElement('div');
+    lbl.style.cssText = 'grid-column:1/-1;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem;';
+    lbl.textContent = 'Lunch'; grid.appendChild(lbl);
+    lunch.forEach(s => grid.appendChild(makeSlot(s)));
+  }
+  if (dinner.length) {
+    const lbl = document.createElement('div');
+    lbl.style.cssText = 'grid-column:1/-1;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:.8rem;margin-bottom:.2rem;';
+    lbl.textContent = 'Dinner'; grid.appendChild(lbl);
+    dinner.forEach(s => grid.appendChild(makeSlot(s)));
+  }
+
+  document.getElementById('timeSection').style.display = 'block';
+  document.getElementById('partySection').style.display = 'block';
+}
+
+function makeSlot(s) {
+  const btn = document.createElement('button');
+  btn.className = 'time-btn';
+  btn.textContent = s.time;
+  btn.disabled = !s.available;
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    state.time = s.time;
+    document.getElementById('btn1').disabled = false;
+  });
+  return btn;
+}
+
+// ── Party size ──
+document.getElementById('qtyMinus').addEventListener('click', () => {
+  if (state.partySize > 1) { state.partySize--; document.getElementById('qtyDisplay').textContent = state.partySize; }
+});
+document.getElementById('qtyPlus').addEventListener('click', () => {
+  if (state.partySize < state.maxParty) { state.partySize++; document.getElementById('qtyDisplay').textContent = state.partySize; }
+});
+
+// ── Navigation ──
+function goTo(n) {
+  document.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('active', i === n - 1));
+  ['step1','step2','step3'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    el.classList.remove('active','done');
+    if (i + 1 === n) el.classList.add('active');
+    else if (i + 1 < n) el.classList.add('done');
+  });
+  hideAlert();
+  window.scrollTo(0, 0);
+}
+
+document.getElementById('btn1').addEventListener('click', () => goTo(2));
+
+document.getElementById('btn2').addEventListener('click', () => {
+  const name = document.getElementById('guestName').value.trim();
+  const email = document.getElementById('guestEmail').value.trim();
+  const phone = document.getElementById('guestPhone').value.trim();
+  if (!name || !email || !phone) { showAlert('Please fill in all required fields.', 'error'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showAlert('Please enter a valid email address.', 'error'); return; }
+
+  // Populate summary
+  const dateObj = new Date(state.date + 'T12:00:00');
+  document.getElementById('sumDate').textContent = dateObj.toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+  document.getElementById('sumTime').textContent = state.time;
+  document.getElementById('sumParty').textContent = state.partySize + (state.partySize === 1 ? ' guest' : ' guests');
+  document.getElementById('sumName').textContent = name;
+  document.getElementById('sumContact').textContent = `${email} · ${phone}`;
+  const req = document.getElementById('guestRequests').value.trim();
+  if (req) { document.getElementById('sumRequests').textContent = req; document.getElementById('sumRequestsRow').style.display = 'flex'; }
+
+  goTo(3);
+});
+
+document.getElementById('btnSubmit').addEventListener('click', async () => {
+  const btn = document.getElementById('btnSubmit');
+  btn.disabled = true; btn.textContent = 'Reserving…';
+  hideAlert();
+
+  try {
+    const res = await fetch('/api/reservations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: document.getElementById('guestName').value.trim(),
+        email: document.getElementById('guestEmail').value.trim(),
+        phone: document.getElementById('guestPhone').value.trim(),
+        date: state.date,
+        time: state.time,
+        partySize: state.partySize,
+        specialRequests: document.getElementById('guestRequests').value.trim()
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+
+    const dateObj = new Date(state.date + 'T12:00:00');
+    document.getElementById('cfmDate').textContent = dateObj.toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+    document.getElementById('cfmTime').textContent = state.time;
+    document.getElementById('cfmParty').textContent = state.partySize + ' guest(s)';
+    document.getElementById('cfmId').textContent = data.reservation.id.split('-')[0].toUpperCase();
+    goTo(4);
+  } catch(e) {
+    showAlert(e.message, 'error');
+    btn.disabled = false; btn.textContent = 'Confirm Reservation';
+  }
+});
+
+function showAlert(msg, type) {
+  const el = document.getElementById('alert');
+  el.textContent = msg; el.className = `alert ${type} show`;
+}
+function hideAlert() {
+  const el = document.getElementById('alert');
+  el.className = 'alert error';
+}
+</script>
+</body>
+</html>

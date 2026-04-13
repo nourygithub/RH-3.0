@@ -1,0 +1,140 @@
+const express = require('express');
+const router = express.Router();
+const db = require('../db/database');
+const { v4: uuidv4 } = require('uuid');
+
+// Helper: validate date is in the future and within booking window
+function validateDate(dateStr) {
+  const date = new Date(dateStr);
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
+  const maxDays = db.get('settings.reservationOpenDays').value();
+  const maxDate = new Date();
+  maxDate.setDate(maxDate.getDate() + maxDays);
+  return date >= now && date <= maxDate;
+}
+
+// Helper: check time slot availability (max 20 reservations per slot)
+function isSlotAvailable(date, time) {
+  const count = db.get('reservations')
+    .filter({ date, time, status: 'confirmed' })
+    .value().length;
+  return count < 20;
+}
+
+// GET /api/reservations/availability?date=YYYY-MM-DD
+router.get('/availability', (req, res) => {
+  const { date } = req.query;
+  if (!date) return res.status(400).json({ error: 'Date required' });
+
+  const slots = [
+    '11:30 AM', '12:00 PM', '12:30 PM', '1:00 PM', '1:30 PM',
+    '5:00 PM', '5:30 PM', '6:00 PM', '6:30 PM', '7:00 PM',
+    '7:30 PM', '8:00 PM', '8:30 PM', '9:00 PM'
+  ];
+
+  const available = slots.map(time => ({
+    time,
+    available: isSlotAvailable(date, time)
+  }));
+
+  res.json({ date, slots: available });
+});
+
+// POST /api/reservations — create new reservation
+router.post('/', (req, res) => {
+  const { name, email, phone, date, time, partySize, specialRequests } = req.body;
+
+  // Validation
+  if (!name || !email || !phone || !date || !time || !partySize) {
+    return res.status(400).json({ error: 'All required fields must be filled.' });
+  }
+
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRe.test(email)) {
+    return res.status(400).json({ error: 'Invalid email address.' });
+  }
+
+  const maxParty = db.get('settings.maxPartySize').value();
+  if (partySize < 1 || partySize > maxParty) {
+    return res.status(400).json({ error: `Party size must be between 1 and ${maxParty}.` });
+  }
+
+  if (!validateDate(date)) {
+    return res.status(400).json({ error: 'Invalid or unavailable date.' });
+  }
+
+  if (!isSlotAvailable(date, time)) {
+    return res.status(409).json({ error: 'That time slot is fully booked. Please choose another.' });
+  }
+
+  const reservation = {
+    id: uuidv4(),
+    name: name.trim(),
+    email: email.trim().toLowerCase(),
+    phone: phone.trim(),
+    date,
+    time,
+    partySize: parseInt(partySize),
+    specialRequests: specialRequests ? specialRequests.trim() : '',
+    status: 'confirmed',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+
+  db.get('reservations').push(reservation).write();
+
+  res.status(201).json({
+    success: true,
+    message: 'Reservation confirmed!',
+    reservation: {
+      id: reservation.id,
+      name: reservation.name,
+      date: reservation.date,
+      time: reservation.time,
+      partySize: reservation.partySize
+    }
+  });
+});
+
+// GET /api/reservations/:id — lookup by ID (for confirmation page)
+router.get('/:id', (req, res) => {
+  const reservation = db.get('reservations').find({ id: req.params.id }).value();
+  if (!reservation) return res.status(404).json({ error: 'Reservation not found.' });
+  // Don't expose full details without auth — return summary only
+  res.json({
+    id: reservation.id,
+    name: reservation.name,
+    date: reservation.date,
+    time: reservation.time,
+    partySize: reservation.partySize,
+    status: reservation.status
+  });
+});
+
+// DELETE /api/reservations/:id — cancel (by guest, within 24hrs)
+router.delete('/:id', (req, res) => {
+  const { email } = req.body;
+  const reservation = db.get('reservations').find({ id: req.params.id }).value();
+
+  if (!reservation) return res.status(404).json({ error: 'Reservation not found.' });
+  if (reservation.email !== email?.toLowerCase()) {
+    return res.status(403).json({ error: 'Email does not match this reservation.' });
+  }
+
+  const resDate = new Date(`${reservation.date}T${reservation.time}`);
+  const now = new Date();
+  const hoursUntil = (resDate - now) / (1000 * 60 * 60);
+  if (hoursUntil < 2) {
+    return res.status(400).json({ error: 'Reservations cannot be cancelled within 2 hours of the booking.' });
+  }
+
+  db.get('reservations')
+    .find({ id: req.params.id })
+    .assign({ status: 'cancelled', updatedAt: new Date().toISOString() })
+    .write();
+
+  res.json({ success: true, message: 'Reservation cancelled.' });
+});
+
+module.exports = router;
